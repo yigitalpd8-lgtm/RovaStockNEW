@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>ROVASTOCK | İşletme Yönetimi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- AÇILIŞ EKRANI -->
+  <div id="splash" class="splash">
+    <div class="splash-logo">R</div>
+    <h1>ROVASTOCK</h1>
+    <p>ROVAPOCO SOFTWARE</p>
+    <div class="loader"></div>
+    <span>Hazırlanıyor...</span>
+    <small>ROVAPOCO İLE KAĞIT KALEM KALMADI</small>
+  </div>
+
+  <!-- TEMA SEÇİMİ -->
+  <section id="themePicker" class="theme-picker hidden">
+    <div class="theme-heading">
+      <div class="splash-logo">R</div>
+      <p class="eyebrow">ROVAPOCO SOFTWARE</p>
+      <h1>ROVASTOCK</h1>
+      <p>Çalışma ortamınızı seçin</p>
+    </div>
+
+    <div class="theme-cards">
+      <button class="theme-card win7" onclick="startApp('seven')">
+        <div class="theme-preview">▦</div>
+        <h3>ROVASTOCK 1</h3>
+        <p>Windows 7 Tasarımı</p>
+        <span>Bu tasarımı kullan →</span>
+      </button>
+
+      <button class="theme-card win11" onclick="startApp('eleven')">
+        <div class="theme-preview">▦</div>
+        <h3>ROVASTOCK 2</h3>
+        <p>Windows 11 Tasarımı</p>
+        <span>Bu tasarımı kullan →</span>
+      </button>
+
+      <button class="theme-card win10" onclick="startApp('ten')">
+        <div class="theme-preview">▦</div>
+        <h3>ROVASTOCK 3</h3>
+        <p>Windows 10 Tasarımı</p>
+        <span>Bu tasarımı kullan →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ANA UYGULAMA -->
+  <div id="app" class="app hidden">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">R</div>
+        <div>
+          <strong>ROVASTOCK</strong>
+          <small>İŞLETME YÖNETİMİ</small>
+        </div>
+      </div>
+
+      <div class="menu-label">ANA MENÜ</div>
+
+      <nav>
+        <button class="nav-item active" onclick="showPage('dashboard')">
+          <span class="nav-icon">⌂</span> Genel Bakış
+        </button>
+        <button class="nav-item" onclick="showPage('products')">
+          <span class="nav-icon">▤</span> Ürün ve Stok
+        </button>
+        <button class="nav-item" onclick="showPage('sales')">
+          <span class="nav-icon">↗</span> Satış İşlemleri
+        </button>
+        <button class="nav-item" onclick="showPage('expenses')">
+          <span class="nav-icon">↘</span> Giderler
+        </button>
+        <button class="nav-item" onclick="showPage('reports')">
+          <span class="nav-icon">▥</span> Raporlar
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          Sistem hazır
+          <small>ROVASTOCK 1.0</small>
+        </div>
+        <button class="nav-item" onclick="changeTheme()">
+          <span class="nav-icon">◐</span> Görünümü değiştir
+        </button>
+        <button class="nav-item" onclick="backupData()">
+          <span class="nav-icon">⇩</span> Veri yedekle
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <span class="breadcrumb">ROVASTOCK / <b id="pageName">Genel Bakış</b></span>
+          <h2 id="pageTitle">Genel Bakış</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="date-display" id="todayDate">--</div>
+          <div class="profile">
+            <div class="profile-avatar">R</div>
+            <div>
+              <strong>Yönetici</strong>
+              <small>İşletme hesabı</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="page active">
+        <div class="welcome">
+          <div>
+            <span class="eyebrow">İŞLETME PANELİ</span>
+            <h1>Hoş geldiniz.</h1>
+            <p>İşletmenizin güncel durumunu buradan takip edebilirsiniz.</p>
+          </div>
+          <div class="welcome-mark">R</div>
+        </div>
+
+        <div class="section-heading">
+          <h3>Genel durum</h3>
+          <span>Güncel işletme verileri</span>
+        </div>
+
+        <div class="stats">
+          <article class="stat">
+            <div class="stat-top">
+              <span>Toplam ürün</span>
+              <span class="stat-icon blue">▤</span>
+            </div>
+            <strong id="totalProducts">0</strong>
+            <small>Kayıtlı ürün çeşidi</small>
+          </article>
+
+          <article class="stat">
+            <div class="stat-top">
+              <span>Toplam stok</span>
+              <span class="stat-icon purple">▦</span>
+            </div>
+            <strong id="totalStock">0</strong>
+            <small>Depodaki ürün adedi</small>
+          </article>
+
+          <article class="stat">
+            <div class="stat-top">
+              <span>Bugünkü satış</span>
+              <span class="stat-icon green">↗</span>
+            </div>
+            <strong id="todaySales">₺0,00</strong>
+            <small>Günlük satış tutarı</small>
+          </article>
+
+          <article class="stat">
+            <div class="stat-top">
+              <span>Bugünkü gider</span>
+              <span class="stat-icon orange">↘</span>
+            </div>
+            <strong id="todayExpenses">₺0,00</strong>
+            <small>Günlük gider tutarı</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Son hareketler</h3>
+                <p>İşletmenizde gerçekleşen işlemler</p>
+              </div>
+              <span class="live-label">CANLI</span>
+            </div>
+            <div id="recentActivity" class="activity-list">
+              <div class="empty-state">
+                <span>▤</span>
+                <strong>Henüz hareket yok</strong>
+                <p>Satış ve stok işlemleriniz burada görünecek.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel quick-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Hızlı işlemler</h3>
+                <p>Sık kullandığınız işlemler</p>
+              </div>
+            </div>
+            <button class="quick-action" onclick="showPage('products')">
+              <span class="quick-icon blue">＋</span>
+              <span><strong>Ürün yönetimi</strong><small>Stoklarını görüntüle</small></span>
+              <b>›</b>
+            </button>
+            <button class="quick-action" onclick="showPage('sales')">
+              <span class="quick-icon green">↗</span>
+              <span><strong>Yeni satış</strong><small>Satış işlemi başlat</small></span>
+              <b>›</b>
+            </button>
+            <button class="quick-action" onclick="showPage('expenses')">
+              <span class="quick-icon orange">↘</span>
+              <span><strong>Gider ekle</strong><small>Yeni gider kaydet</small></span>
+              <b>›</b>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÜRÜNLER -->
+      <section id="products" class="page">
+        <div class="section-head">
+          <div>
+            <h3>Ürün ve stok yönetimi</h3>
+            <p>Ürünlerinizi, fiyatlarınızı ve stok bilgilerinizi yönetin.</p>
+          </div>
+          <button class="primary-btn" onclick="openProductForm()">＋ Yeni ürün ekle</button>
+        </div>
+
+        <div class="panel">
+          <div class="toolbar">
+            <input id="productSearch" type="search" placeholder="Ürün, marka veya IMEI ara...">
+            <span class="table-caption">ÜRÜN LİSTESİ</span>
+          </div>
+
+          <div id="productForm" class="form-panel hidden">
+            <div class="form-title">
+              <div>
+                <h3>Ürün bilgileri</h3>
+                <p>Yeni ürün kaydı oluşturun.</p>
+              </div>
+              <button class="close-btn" onclick="closeProductForm()">×</button>
+            </div>
+
+            <div class="form-grid">
+              <label>Ürün adı<input id="pName" placeholder="Ürün adı"></label>
+              <label>Kategori
+                <select id="pCategory">
+                  <option value="Telefon">Telefon</option>
+                  <option value="Bilgisayar">Bilgisayar</option>
+                  <option value="Elektronik">Elektronik</option>
+                  <option value="Aksesuar">Aksesuar</option>
+                  <option value="Gıda">Gıda</option>
+                  <option value="Giyim">Giyim</option>
+                  <option value="Diğer">Diğer</option>
+                </select>
+              </label>
+              <label>Marka<select id="pBrand"><option value="">Marka seçin</option></select></label>
+              <label>Model<select id="pModel"><option value="">Önce marka seçin</option></select></label>
+              <label>Hafıza / Varyant<input id="pVariant" placeholder="Örn. 256 GB / Siyah"></label>
+              <label>IMEI / Seri numarası<input id="pImei" placeholder="IMEI veya seri numarası"></label>
+              <label>Alış fiyatı<input id="pBuy" type="number" min="0" step="0.01" placeholder="0"></label>
+              <label>Satış fiyatı<input id="pSell" type="number" min="0" step="0.01" placeholder="0"></label>
+              <label>Stok adedi<input id="pStock" type="number" min="0" step="1" placeholder="0"></label>
+            </div>
+            <div class="form-actions">
+              <button class="secondary-btn" onclick="closeProductForm()">Vazgeç</button>
+              <button class="primary-btn" onclick="saveProduct()">Ürünü kaydet</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ÜRÜN</th>
+                  <th>KATEGORİ</th>
+                  <th>IMEI / SERİ</th>
+                  <th>ALIŞ</th>
+                  <th>SATIŞ</th>
+                  <th>STOK</th>
+                  <th>İŞLEM</th>
+                </tr>
+              </thead>
+              <tbody id="productRows">
+                <tr><td colspan="7" class="empty-table">Henüz ürün eklenmedi.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SATIŞ -->
+      <section id="sales" class="page">
+        <div class="section-head">
+          <div>
+            <h3>Satış işlemleri</h3>
+            <p>Ürün satışı oluşturun ve stoktan otomatik düşürün.</p>
+          </div>
+        </div>
+
+        <div class="sale-layout">
+          <div class="panel">
+            <div class="panel-heading"><h3>Yeni satış</h3></div>
+            <div class="form-stack">
+              <label>Satılacak ürün<select id="saleProduct"><option value="">Ürün seçin</option></select></label>
+              <label>Adet<input id="saleQuantity" type="number" min="1" value="1"></label>
+              <label>Ödeme yöntemi
+                <select id="payment">
+                  <option value="Nakit">Nakit</option>
+                  <option value="Kart">Kart</option>
+                  <option value="Havale / EFT">Havale / EFT</option>
+                </select>
+              </label>
+              <div class="sale-total">
+                <span>Toplam tutar</span>
+                <strong id="saleTotal">₺0,00</strong>
+              </div>
+              <button class="primary-btn full-btn" onclick="makeSale()">Satışı tamamla</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div><h3>Satış geçmişi</h3><p>Gerçekleşen satış kayıtları</p></div>
+            </div>
+            <div id="salesHistory" class="history-list">
+              <div class="empty-state"><strong>Henüz satış yok</strong><p>Satış kayıtlarınız burada görünecek.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GİDERLER -->
+      <section id="expenses" class="page">
+        <div class="section-head">
+          <div>
+            <h3>Gider yönetimi</h3>
+            <p>İşletme masraflarınızı kaydedin ve takip edin.</p>
+          </div>
+        </div>
+
+        <div class="sale-layout">
+          <div class="panel">
+            <div class="panel-heading"><h3>Yeni gider</h3></div>
+            <div class="form-stack">
+              <label>Gider adı<input id="expenseName" placeholder="Örn. Elektrik faturası"></label>
+              <label>Gider kategorisi
+                <select id="expenseCategory">
+                  <option value="Kira">Kira</option>
+                  <option value="Elektrik / Su / Doğalgaz">Elektrik / Su / Doğalgaz</option>
+                  <option value="Personel">Personel</option>
+                  <option value="Yemek">Yemek</option>
+                  <option value="Ulaşım">Ulaşım</option>
+                  <option value="Ürün alışı">Ürün alışı</option>
+                  <option value="Vergi / Resmî">Vergi / Resmî</option>
+                  <option value="Diğer">Diğer</option>
+                </select>
+              </label>
+              <label>Tutar (₺)<input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="0,00"></label>
+              <button class="primary-btn full-btn" onclick="addExpense()">Gideri kaydet</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading"><h3>Gider geçmişi</h3></div>
+            <div id="expenseHistory" class="history-list">
+              <div class="empty-state"><strong>Henüz gider yok</strong><p>Gider kayıtlarınız burada görünecek.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RAPORLAR -->
+      <section id="reports" class="page">
+        <div class="section-head">
+          <div>
+            <h3>Finansal raporlar</h3>
+            <p>Satış ve gider durumunuzu inceleyin.</p>
+          </div>
+          <button class="primary-btn" onclick="finishDay()">Gün sonunu tamamla</button>
+        </div>
+
+        <div class="stats report-stats">
+          <article class="stat"><span>Toplam satış</span><strong id="reportSales">₺0,00</strong></article>
+          <article class="stat"><span>Toplam gider</span><strong id="reportExpenses">₺0,00</strong></article>
+          <article class="stat"><span>Satılan ürün maliyeti</span><strong id="reportCost">₺0,00</strong></article>
+          <article class="stat"><span>Tahmini brüt sonuç</span><strong id="reportProfit">₺0,00</strong></article>
+        </div>
+
+        <div class="panel summary-panel">
+          <div class="panel-heading"><h3>Gün sonu özeti</h3></div>
+          <div id="daySummary" class="summary-content">
+            Gün sonu işlemi henüz yapılmadı.
+          </div>
+        </div>
+
+        <div class="panel restore-panel">
+          <div>
+            <h3>Yedekten geri yükle</h3>
+            <p>Önceden aldığınız JSON yedeğini seçin.</p>
+          </div>
+          <input id="restoreFile" type="file" accept=".json,application/json">
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <span>ROVASTOCK <b>1.0</b></span>
+        <span>ROVAPOCO İLE KAĞIT KALEM KALMADI</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="phones.js"></script>
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+</body>
+  </html>
+            

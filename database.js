@@ -343,4 +343,21 @@ function getTotalExpenses() {
     (total, expense) => total + Number(expense.amount || 0), 0
   );
     }
-      
+      window.DB = {
+  load: () => ROVA_DATABASE,
+  save: (data) => {
+    ROVA_DATABASE = data;
+    return saveDatabase();
+  },
+  getProduct,
+  addProduct,
+  updateProduct,
+  deleteProduct,
+  addSale,
+  getSales,
+  addExpenseRecord,
+  getExpenses,
+  deleteExpense,
+  import: importDatabase,
+  exportData: exportDatabase
+};
